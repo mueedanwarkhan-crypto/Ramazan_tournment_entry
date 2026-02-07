@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramazan Night Tournament Entry</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  padding: 20px;
+  text-align: center;
+}
+h1 { color: #e74c3c; }
+
+form {
+  background: #fff;
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+  font-weight: bold;
+  margin-top: 10px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.payment-info {
+  background: #eaffea;
+  padding: 10px;
+  margin: 15px 0;
+  border-left: 4px solid #25D366;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #25D366;
+  color: white;
+  border: none;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ramazan Night Tournament – Entry</h1>
+
+<form id="entryForm">
+
+<label>Team Name</label>
+<input type="text" id="teamName" required>
+
+<label>Player 1 Name</label>
+<input type="text" id="player1" required>
+
+<label>Player 1 CNIC</label>
+<input type="text" id="cnic1" maxlength="15" placeholder="12345-1234567-1" required>
+
+<label>Player 2 Name</label>
+<input type="text" id="player2" required>
+
+<label>Player 2 CNIC</label>
+<input type="text" id="cnic2" maxlength="15" placeholder="12345-1234567-1" required>
+
+<label>Reserved Player (optional)</label>
+<input type="text" id="reserved">
+
+<label>Reserved Player CNIC (optional)</label>
+<input type="text" id="cnicReserved" maxlength="15" placeholder="12345-1234567-1">
+
+<label>Contact Number</label>
+<input type="text" id="contact" required>
+
+<div class="payment-info">
+<strong>EasyPaisa Number:</strong> 0331-7210909<br>
+Pay entry fee and send screenshot on WhatsApp after submitting.
+</div>
+
+<button type="submit">Send Entry via WhatsApp</button>
+
+</form>
+
+<script>
+// CNIC auto-format function
+function formatCNIC(input) {
+  let value = input.value.replace(/\D/g, "");
+  if (value.length > 5 && value.length <= 12)
+    value = value.slice(0,5) + "-" + value.slice(5);
+  else if (value.length > 12)
+    value = value.slice(0,5) + "-" + value.slice(5,12) + "-" + value.slice(12,13);
+  input.value = value;
+}
+
+["cnic1","cnic2","cnicReserved"].forEach(id => {
+  document.getElementById(id).addEventListener("input", function(){
+    formatCNIC(this);
+  });
+});
+
+document.getElementById("entryForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const cnicPattern = /^\d{5}-\d{7}-\d$/;
+
+  if (!cnicPattern.test(cnic1.value) || !cnicPattern.test(cnic2.value)) {
+    alert("Please enter valid CNIC format: 12345-1234567-1");
+    return;
+  }
+
+  const message =
+`📌 *Ramazan Night Tournament Entry*
+
+🏏 *Team Name*
+${teamName.value}
+
+👤 *Player 1*
+Name: ${player1.value}
+CNIC: ${cnic1.value}
+
+👤 *Player 2*
+Name: ${player2.value}
+CNIC: ${cnic2.value}
+
+👤 *Reserved Player*
+Name: ${reserved.value || "N/A"}
+CNIC: ${cnicReserved.value || "N/A"}
+
+📞 *Contact*
+${contact.value}
+
+💰 Entry Fee Paid via EasyPaisa
+📸 Screenshot attached separately`;
+
+  const phone = "923317210909"; // WhatsApp number
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+});
+</script>
+
+</body>
+</html>
